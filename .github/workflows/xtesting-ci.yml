@@ -1,0 +1,59 @@
+---
+name: XtestingCI
+
+'on':
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  xtesting-ci:
+    name: ${{ matrix.distro }}-${{ matrix.version }}-${{ matrix.playbook }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - distro: debian
+            version: sid
+            playbook: all
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare host
+        run: |
+          sudo mkdir -p /data
+          docker info
+
+      - name: Run XtestingCI
+        env:
+          DISTRO: ${{ matrix.distro }}
+          VERSION: ${{ matrix.version }}
+          PLAYBOOK: ${{ matrix.playbook }}
+        run: |
+          docker run --rm --privileged --network host \
+            -e PLAYBOOK \
+            -v "${GITHUB_WORKSPACE}:/root/.ansible/roles/collivier.xtesting" \
+            -v /data:/data \
+            -v /run:/run \
+            "${DISTRO}:${VERSION}" bash -c '
+              set -e
+              apt-get update
+              DEBIAN_FRONTEND=noninteractive apt-get \
+                -o DPkg::Lock::Timeout=300 install git curl sudo ansible -y
+              ansible-galaxy collection install -f \
+                -r /root/.ansible/roles/collivier.xtesting/requirements.yml
+              ansible-playbook -vvvv \
+                "/root/.ansible/roles/collivier.xtesting/tests/${PLAYBOOK}.yml"
+            '
