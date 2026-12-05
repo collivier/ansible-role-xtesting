@@ -29,7 +29,106 @@ jobs:
             playbook: all
           - distro: debian
             version: sid
+            playbook: proxy
+          - distro: debian
+            version: sid
+            playbook: proxy2
+          - distro: debian
+            version: sid
+            playbook: radosgw
+          - distro: debian
+            version: sid
+            playbook: nexus
+          - distro: debian
+            version: sid
+            playbook: repo
+          - distro: debian
+            version: sid
+            playbook: twice
+          - distro: debian
+            version: sid
+            playbook: macro
+          - distro: debian
+            version: sid
+            playbook: branch
+          - distro: debian
+            version: sid
+            playbook: jjb
+          - distro: debian
+            version: sid
+            playbook: https
+          - distro: debian
+            version: sid
+            playbook: https2
+          - distro: debian
+            version: sid
+            playbook: properties
+          - distro: debian
+            version: sid
+            playbook: gitlab.insert
+          - distro: debian
+            version: sid
+            playbook: jenkins_kind
+          - distro: debian
+            version: sid
+            playbook: jenkins_kind2
+          - distro: debian
+            version: sid
+            playbook: gitlab_kind
+          - distro: debian
+            version: sid
+            playbook: chainedci
+          - distro: debian
+            version: sid
             playbook: kubernetes0
+          - distro: debian
+            version: sid
+            playbook: kubernetes1
+          - distro: debian
+            version: sid
+            playbook: kubernetes2
+          - distro: debian
+            version: sid
+            playbook: proxy_kubernetes
+          - distro: debian
+            version: sid
+            playbook: proxy_kubernetes2
+          - distro: debian
+            version: sid
+            playbook: k8s_jenkins_kind0
+          - distro: debian
+            version: sid
+            playbook: k8s_jenkins_kind1
+          - distro: debian
+            version: sid
+            playbook: k8s_jenkins_kind2
+          - distro: debian
+            version: sid
+            playbook: k8s_jenkins_kind3
+          - distro: debian
+            version: sid
+            playbook: k8s_gitlab0
+          - distro: debian
+            version: sid
+            playbook: k8s_gitlab1
+          - distro: debian
+            version: sid
+            playbook: k8s_gitlab_kind0
+          - distro: debian
+            version: sid
+            playbook: k8s_gitlab_kind1
+          - distro: debian
+            version: sid
+            playbook: k8s_gitlab_kind2
+          - distro: debian
+            version: sid
+            playbook: k8s_gitlab_kind3
+          - distro: debian
+            version: sid
+            playbook: sylva_demo
+          - distro: debian
+            version: sid
+            playbook: sylva_demo2
     steps:
       - name: Checkout
         uses: actions/checkout@v4
