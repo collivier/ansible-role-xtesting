@@ -27,6 +27,9 @@ jobs:
           - distro: debian
             version: sid
             playbook: all
+          - distro: debian
+            version: sid
+            playbook: kubernetes0
     steps:
       - name: Checkout
         uses: actions/checkout@v4
