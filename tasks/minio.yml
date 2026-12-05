@@ -53,33 +53,152 @@
   when:
     - minio_deploy
     - use_podman
-- name: Add Minio chart repository
-  kubernetes.core.helm_repository:
-    name: minio
-    repo_url: https://charts.min.io/
+- name: Create Minio PVC
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: minio
+        namespace: default
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: '{{ minio_k8s_storage_class | default(omit, true) }}'
+        resources:
+          requests:
+            storage: '{{ minio_k8s_storage_size }}'
   when:
     - minio_deploy
     - use_kubernetes
-- name: Install Minio helm chart
-  kubernetes.core.helm:
-    name: minio
-    chart_ref: minio/minio
-    chart_version: 5.4.0
-    release_namespace: default
-    update_repo_cache: '{{ helm_update_repo_cache }}'
-    values:
-      users:
-        - accessKey: '{{ aws_access_key_id }}'
-          secretKey: '{{ aws_secret_access_key }}'
-          policy: consoleAdmin
-      service:
+- name: Create Minio secret
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      apiVersion: v1
+      kind: Secret
+      metadata:
+        name: minio
+        namespace: default
+      type: Opaque
+      stringData:
+        rootUser: '{{ aws_access_key_id }}'
+        rootPassword: '{{ aws_secret_access_key }}'
+  when:
+    - minio_deploy
+    - use_kubernetes
+- name: Start Minio
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: minio
+        namespace: default
+      spec:
+        replicas: 1
+        selector:
+          matchLabels:
+            app: minio
+        template:
+          metadata:
+            labels:
+              app: minio
+          spec:
+            securityContext:
+              runAsUser: 65532
+              runAsGroup: 65532
+              fsGroup: 65532
+            containers:
+            - name: minio
+              image: '{{ minio_k8s_image }}:{{ minio_k8s_tag }}'
+              imagePullPolicy: IfNotPresent
+              command:
+                - /usr/bin/minio
+              args:
+                - server
+                - /data
+                - --address
+                - ':9000'
+                - --console-address
+                - ':9001'
+              env:
+              - name: MINIO_ROOT_USER
+                valueFrom:
+                  secretKeyRef:
+                    name: minio
+                    key: rootUser
+              - name: MINIO_ROOT_PASSWORD
+                valueFrom:
+                  secretKeyRef:
+                    name: minio
+                    key: rootPassword
+              ports:
+              - name: api
+                containerPort: 9000
+              - name: console
+                containerPort: 9001
+              readinessProbe:
+                httpGet:
+                  path: /minio/health/ready
+                  port: api
+              livenessProbe:
+                httpGet:
+                  path: /minio/health/live
+                  port: api
+              volumeMounts:
+              - name: data
+                mountPath: /data
+            volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: minio
+  when:
+    - minio_deploy
+    - use_kubernetes
+- name: Expose Minio
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: minio
+        namespace: default
+      spec:
         type: NodePort
-        nodePort: '{{ minio_port }}'
-      consoleService:
+        selector:
+          app: minio
+        ports:
+        - name: api
+          protocol: TCP
+          port: 9000
+          targetPort: api
+          nodePort: '{{ minio_port }}'
+  when:
+    - minio_deploy
+    - use_kubernetes
+- name: Expose Minio console
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: minio-console
+        namespace: default
+      spec:
         type: NodePort
-        nodePort: '{{ minio_console_port }}'
-      resources:
-    wait: true
+        selector:
+          app: minio
+        ports:
+        - name: console
+          protocol: TCP
+          port: 9001
+          targetPort: console
+          nodePort: '{{ minio_console_port }}'
   when:
     - minio_deploy
     - use_kubernetes
