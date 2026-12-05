@@ -118,6 +118,10 @@
           username: '{{ jenkins_user }}'
           password: '{{ jenkins_password }}'
         jenkinsUrl: '{{ jenkins_url }}'
+        JCasC:
+          authorizationStrategy: |-
+            loggedInUsersCanDoAnything:
+              allowAnonymousRead: true
         overwritePlugins: true
         installPlugins:
           - kubernetes
