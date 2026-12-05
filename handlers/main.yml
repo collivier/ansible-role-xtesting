@@ -47,11 +47,11 @@
     seconds: "{{ fluentd_wait }}"
 - name: Wait PostgreSQL
   community.postgresql.postgresql_query:
-    db: '{{ postgres_database }}'
+    login_db: '{{ postgres_database }}'
     login_host: '{{ postgres_host }}'
     login_port: '{{ postgres_port }}'
     login_user: '{{ postgres_username }}'
-    login_password: '{{ postgres_database }}'
+    login_password: '{{ postgres_password }}'
     query: SELECT version()
   register: _result
   until: ("rowcount" in _result and _result.rowcount | int >= 1)

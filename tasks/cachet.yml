@@ -52,11 +52,11 @@
   ansible.builtin.meta: flush_handlers
 - name: Check if settings exist
   community.postgresql.postgresql_query:
-    db: '{{ postgres_database }}'
+    login_db: '{{ postgres_database }}'
     login_host: '{{ postgres_host }}'
     login_port: '{{ postgres_port }}'
     login_user: '{{ postgres_username }}'
-    login_password: '{{ postgres_database }}'
+    login_password: '{{ postgres_password }}'
     query: SELECT * FROM settings WHERE name = '{{ item.name }}'
   with_items:
     - '{{ cachet_settings }}'
@@ -65,11 +65,11 @@
     - cachet_deploy or cachet_configure
 - name: Insert settings
   community.postgresql.postgresql_query:
-    db: '{{ postgres_database }}'
+    login_db: '{{ postgres_database }}'
     login_host: '{{ postgres_host }}'
     login_port: '{{ postgres_port }}'
     login_user: '{{ postgres_username }}'
-    login_password: '{{ postgres_database }}'
+    login_password: '{{ postgres_password }}'
     query: >
       INSERT INTO settings VALUES (nextval('settings_id_seq'),
       '{{ item.item.name }}', '{{ item.item.value }}', 'now()', 'now()')
@@ -82,22 +82,22 @@
     - item.rowcount == 0
 - name: Check if user exist
   community.postgresql.postgresql_query:
-    db: '{{ postgres_database }}'
+    login_db: '{{ postgres_database }}'
     login_host: '{{ postgres_host }}'
     login_port: '{{ postgres_port }}'
     login_user: '{{ postgres_username }}'
-    login_password: '{{ postgres_database }}'
+    login_password: '{{ postgres_password }}'
     query: SELECT * FROM users WHERE username = '{{ cachet_user }}'
   register: postgres_response
   when:
     - cachet_deploy or cachet_configure
 - name: Insert user
   community.postgresql.postgresql_query:
-    db: '{{ postgres_database }}'
+    login_db: '{{ postgres_database }}'
     login_host: '{{ postgres_host }}'
     login_port: '{{ postgres_port }}'
     login_user: '{{ postgres_username }}'
-    login_password: '{{ postgres_database }}'
+    login_password: '{{ postgres_password }}'
     query: >
       INSERT INTO users VALUES (nextval('users_id_seq'), '{{ cachet_user }}',
       '{{ cachet_password }}',
@@ -108,22 +108,22 @@
     - postgres_response.rowcount == 0
 - name: Check if component_group exists
   community.postgresql.postgresql_query:
-    db: '{{ postgres_database }}'
+    login_db: '{{ postgres_database }}'
     login_host: '{{ postgres_host }}'
     login_port: '{{ postgres_port }}'
     login_user: '{{ postgres_username }}'
-    login_password: '{{ postgres_database }}'
+    login_password: '{{ postgres_password }}'
     query: SELECT * FROM component_groups WHERE name = '{{ project }}'
   register: postgres_response
   when:
     - cachet_deploy or cachet_configure
 - name: Create component_goup
   community.postgresql.postgresql_query:
-    db: '{{ postgres_database }}'
+    login_db: '{{ postgres_database }}'
     login_host: '{{ postgres_host }}'
     login_port: '{{ postgres_port }}'
     login_user: '{{ postgres_username }}'
-    login_password: '{{ postgres_database }}'
+    login_password: '{{ postgres_password }}'
     query: >
       INSERT INTO component_groups VALUES (nextval('component_groups_id_seq'),
       '{{ project }}', now(), now(), 0, 0, 1)
@@ -132,22 +132,22 @@
     - postgres_response.rowcount == 0
 - name: Get component_group id
   community.postgresql.postgresql_query:
-    db: '{{ postgres_database }}'
+    login_db: '{{ postgres_database }}'
     login_host: '{{ postgres_host }}'
     login_port: '{{ postgres_port }}'
     login_user: '{{ postgres_username }}'
-    login_password: '{{ postgres_database }}'
+    login_password: '{{ postgres_password }}'
     query: SELECT * FROM component_groups WHERE name = '{{ project }}'
   register: postgres_response
   when:
     - cachet_deploy or cachet_configure
 - name: Check if components exist
   community.postgresql.postgresql_query:
-    db: '{{ postgres_database }}'
+    login_db: '{{ postgres_database }}'
     login_host: '{{ postgres_host }}'
     login_port: '{{ postgres_port }}'
     login_user: '{{ postgres_username }}'
-    login_password: '{{ postgres_database }}'
+    login_password: '{{ postgres_password }}'
     query: SELECT * FROM components WHERE name = '{{ item.1 }}'
   with_subelements:
     - '{{ suites }}'
@@ -157,11 +157,11 @@
     - cachet_deploy or cachet_configure
 - name: Register the components
   community.postgresql.postgresql_query:
-    db: '{{ postgres_database }}'
+    login_db: '{{ postgres_database }}'
     login_host: '{{ postgres_host }}'
     login_port: '{{ postgres_port }}'
     login_user: '{{ postgres_username }}'
-    login_password: '{{ postgres_database }}'
+    login_password: '{{ postgres_password }}'
     query: >
       INSERT INTO components VALUES (nextval('components_id_seq'),
       '{{ item.item.1 }}', '', '', 1, 0,
@@ -176,11 +176,11 @@
     - item.rowcount == 0
 - name: Get all components
   community.postgresql.postgresql_query:
-    db: '{{ postgres_database }}'
+    login_db: '{{ postgres_database }}'
     login_host: '{{ postgres_host }}'
     login_port: '{{ postgres_port }}'
     login_user: '{{ postgres_username }}'
-    login_password: '{{ postgres_database }}'
+    login_password: '{{ postgres_password }}'
     query: SELECT * FROM components
   register: postgres_response
   when:
