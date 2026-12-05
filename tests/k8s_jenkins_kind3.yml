@@ -11,8 +11,8 @@
       project: functest-kubernetes
       db_project: functest
       docker_tags:
-        - v1.32:
-            branch: stable/v1.32
+        - v1.37:
+            branch: stable/v1.37
             node: xtesting
       docker_args:
         env:

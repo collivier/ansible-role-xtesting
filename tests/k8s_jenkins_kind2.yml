@@ -10,8 +10,8 @@
       project: functest-kubernetes
       db_project: functest
       docker_tags:
-        - v1.32:
-            branch: stable/v1.32
+        - v1.37:
+            branch: stable/v1.37
       docker_args:
         env:
           DEPLOY_SCENARIO: k8-nosdn-nofeature-noha

@@ -4,8 +4,8 @@ networking:
   apiServerAddress:  {{ ansible_facts.default_ipv4.address }}
 nodes:
 - role: control-plane
-  image: kindest/node:v1.32.2
+  image: kindest/node:v1.37.0
 - role: worker
-  image: kindest/node:v1.32.2
+  image: kindest/node:v1.37.0
 - role: worker
-  image: kindest/node:v1.32.2
+  image: kindest/node:v1.37.0

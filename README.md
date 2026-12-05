@@ -410,7 +410,7 @@ can checkout the right branch:
 Deploy your own Functest Kubernetes Hunter toolchain
 ```bash
 git clone https://gerrit.opnfv.org/gerrit/functest-kubernetes functest-kubernetes-src
-(cd functest-kubernetes-src && git checkout -b stable/v1.32 origin/stable/v1.32)
+(cd functest-kubernetes-src && git checkout -b stable/v1.37 origin/stable/v1.37)
 ansible-playbook functest-kubernetes-src/ansible/site.yml
 ```
 
@@ -418,10 +418,9 @@ As a reminder the version table can be summarized as follows:
 
 | Functest releases | Kubernetes releases |
 |-------------------|---------------------|
-| v1.29             | v1.29               |
-| v1.30             | v1.30               |
-| v1.31             | v1.31               |
-| v1.32             | v1.32               |
+| v1.35             | v1.35               |
+| v1.36             | v1.36               |
+| v1.37             | v1.37               |
 | Master            | latest              |
 
 Here is the default Functest Kubernetes tree as proposed in Run kubernetes

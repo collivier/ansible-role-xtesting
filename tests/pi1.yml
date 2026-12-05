@@ -12,8 +12,8 @@
       db_project: functest
       repo: ollivier
       docker_tags:
-        - v1.32:
-            branch: stable/v1.32
+        - v1.37:
+            branch: stable/v1.37
             node: pi
       docker_args:
         env:
