@@ -16,6 +16,7 @@
     pull: '{{ docker_pull }}'
     recreate: '{{ docker_recreate }}'
     restart_policy: '{{ docker_restart_policy }}'
+    user: '0'
     command: server /data --console-address :{{ minio_console_port }}
     env:
       MINIO_ACCESS_KEY: '{{ aws_access_key_id }}'
@@ -37,6 +38,7 @@
     image: '{{ minio_docker_image }}:{{ minio_docker_tag }}'
     recreate: '{{ docker_recreate }}'
     restart_policy: '{{ docker_restart_policy }}'
+    user: '0'
     cgroups: '{{ podman_cgroups }}'
     network: '{{ podman_network }}'
     command: server /data --console-address :{{ minio_console_port }}
