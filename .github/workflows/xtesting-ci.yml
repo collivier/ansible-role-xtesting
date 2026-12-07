@@ -154,7 +154,7 @@ jobs:
               apt-get update
               DEBIAN_FRONTEND=noninteractive apt-get \
                 -o DPkg::Lock::Timeout=300 install git curl sudo ansible -y
-              ansible-galaxy collection install -f \
+              ansible-galaxy collection install -f --no-cache \
                 -r /root/.ansible/roles/collivier.xtesting/requirements.yml
               ansible-playbook -vvvv \
                 "/root/.ansible/roles/collivier.xtesting/tests/${PLAYBOOK}.yml"
