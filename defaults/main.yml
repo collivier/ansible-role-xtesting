@@ -13,6 +13,7 @@ deps_only: false
 
 kubernetes_deploy: false
 kubernetes_recreate: false
+kubernetes_kind_workers: 0
 use_kubernetes: "{{ kubernetes_deploy }}"
 use_podman: false
 

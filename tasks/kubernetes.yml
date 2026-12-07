@@ -12,8 +12,8 @@
     - kubernetes_recreate
     - cluster_exist.stdout_lines.0 | int > 0
 - name: Create kind_xtesting.yaml in {{ tmp_dir }}
-  ansible.builtin.copy:
-    src: kind.yaml
+  ansible.builtin.template:
+    src: kind.yaml.j2
     dest: '{{ tmp_dir }}/kind_xtesting.yaml'
     mode: '0644'
   when:

@@ -61,7 +61,3 @@ nodes:
       - containerPort: 50000
         hostPort: 50000
         listenAddress: "0.0.0.0"
-  - role: worker
-    image: kindest/node:v1.37.0
-  - role: worker
-    image: kindest/node:v1.37.0

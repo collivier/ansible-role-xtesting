@@ -5,7 +5,7 @@ networking:
 nodes:
 - role: control-plane
   image: kindest/node:v1.37.0
+{% for i in range(kubernetes_kind_workers | default(1) | int) %}
 - role: worker
   image: kindest/node:v1.37.0
-- role: worker
-  image: kindest/node:v1.37.0
+{% endfor %}
