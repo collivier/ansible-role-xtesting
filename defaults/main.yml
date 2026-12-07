@@ -269,7 +269,7 @@ testapi_port: 8000
 testapi_url: http://{{ ipaddress }}:{{ testapi_port }}/api/v1
 testapi_ext_url: http://{{ external_ipaddress }}:{{ testapi_port }}/api/v1
 testapi_base_url: http://{{ external_ipaddress }}:{{ testapi_port }}
-testapi_wait: 30
+testapi_wait: 300
 
 # postgres
 postgres_deploy: false

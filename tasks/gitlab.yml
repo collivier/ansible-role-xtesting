@@ -126,6 +126,8 @@
     chart_version: '{{ gitlab_chart_version }}'
     release_namespace: default
     update_repo_cache: '{{ helm_update_repo_cache }}'
+    wait: true
+    wait_timeout: 3600s
     values:
       global:
         gitlabVersion: '{{ gitlab_version }}'
@@ -221,18 +223,15 @@
           image:
             repository: bitnamilegacy/os-shell
       minio:
+        image: cgr.dev/chainguard/minio
+        imageTag: latest
+        defaultBuckets: []
         resources:
           requests:
             cpu: 50m
             memory: 64Mi
       registry:
-        hpa:
-          minReplicas: 1
-          maxReplicas: 1
-        resources:
-          requests:
-            cpu: 50m
-            memory: 32Mi
+        enabled: false
       gitlab:
         gitlab-shell:
           minReplicas: 1
@@ -275,8 +274,6 @@
               memory: 128Mi
         kas:
           enabled: false
-        wait: true
-        wait_timeout: 3600s
   when:
     - gitlab_deploy
     - use_kubernetes
