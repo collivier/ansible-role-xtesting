@@ -144,9 +144,17 @@
       nginx-ingress:
         defaultBackend:
           replicaCount: 1
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
         controller:
           replicaCount: 1
-          minAavailable: 1
+          minAvailable: 1
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
           service:
             type: NodePort
             nodePorts:
@@ -160,6 +168,10 @@
               operator: Exists
               effect: NoSchedule
       gitlab-runner:
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
         runners:
           privileged: true
           config: |
@@ -172,6 +184,11 @@
       prometheus:
         install: false
       redis:
+        master:
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
         image:
           repository: bitnamilegacy/redis
         metrics:
@@ -190,6 +207,11 @@
           image:
             repository: bitnamilegacy/os-shell
       postgresql:
+        primary:
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
         image:
           repository: bitnamilegacy/postgresql
         metrics:
@@ -198,21 +220,63 @@
         volumePermissions:
           image:
             repository: bitnamilegacy/os-shell
+      minio:
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
       registry:
         hpa:
           minReplicas: 1
           maxReplicas: 1
+        resources:
+          requests:
+            cpu: 50m
+            memory: 32Mi
       gitlab:
         gitlab-shell:
           minReplicas: 1
           maxReplicas: 1
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
         gitlab-exporter:
           enabled: false
         webservice:
           minReplicas: 1
           maxReplicas: 1
-    wait: true
-    wait_timeout: 3600s
+          workerProcesses: 1
+          resources:
+            requests:
+              cpu: 200m
+              memory: 1Gi
+        sidekiq:
+          minReplicas: 1
+          maxReplicas: 1
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+        gitaly:
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+        toolbox:
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+        migrations:
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+        kas:
+          enabled: false
+        wait: true
+        wait_timeout: 3600s
   when:
     - gitlab_deploy
     - use_kubernetes
