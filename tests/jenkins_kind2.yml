@@ -1,6 +1,12 @@
 ---
 - hosts: 127.0.0.1
   tasks:
+    - name: Create /home/opnfv/functest-kubernetes
+      become: true
+      file:
+        path: /home/opnfv/functest-kubernetes
+        state: directory
+        mode: '0755'
     - name: Create /home/opnfv/functest-kubernetes/config
       become: true
       file:
