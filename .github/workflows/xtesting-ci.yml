@@ -16,120 +16,56 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  xtesting-ci:
-    name: ${{ matrix.distro }}-${{ matrix.version }}-${{ matrix.playbook }}
+  xtesting-ci-sid:
+    name: >-
+      ${{ matrix.distro }}-${{ matrix.version }}-${{ matrix.playbook }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      PLAYBOOK: ${{ matrix.playbook }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - distro: debian
-            version: sid
-            playbook: all
-          - distro: debian
-            version: sid
-            playbook: proxy
-          - distro: debian
-            version: sid
-            playbook: proxy2
-          - distro: debian
-            version: sid
-            playbook: radosgw
-          - distro: debian
-            version: sid
-            playbook: nexus
-          - distro: debian
-            version: sid
-            playbook: repo
-          - distro: debian
-            version: sid
-            playbook: twice
-          - distro: debian
-            version: sid
-            playbook: macro
-          - distro: debian
-            version: sid
-            playbook: branch
-          - distro: debian
-            version: sid
-            playbook: jjb
-          - distro: debian
-            version: sid
-            playbook: https
-          - distro: debian
-            version: sid
-            playbook: https2
-          - distro: debian
-            version: sid
-            playbook: properties
-          - distro: debian
-            version: sid
-            playbook: gitlab.insert
-          - distro: debian
-            version: sid
-            playbook: jenkins_kind
-          - distro: debian
-            version: sid
-            playbook: jenkins_kind2
-          - distro: debian
-            version: sid
-            playbook: gitlab_kind
-          - distro: debian
-            version: sid
-            playbook: chainedci
-          - distro: debian
-            version: sid
-            playbook: kubernetes0
-          - distro: debian
-            version: sid
-            playbook: kubernetes1
-          - distro: debian
-            version: sid
-            playbook: kubernetes2
-          - distro: debian
-            version: sid
-            playbook: proxy_kubernetes
-          - distro: debian
-            version: sid
-            playbook: proxy_kubernetes2
-          - distro: debian
-            version: sid
-            playbook: k8s_jenkins_kind0
-          - distro: debian
-            version: sid
-            playbook: k8s_jenkins_kind1
-          - distro: debian
-            version: sid
-            playbook: k8s_jenkins_kind2
-          - distro: debian
-            version: sid
-            playbook: k8s_jenkins_kind3
-          - distro: debian
-            version: sid
-            playbook: k8s_gitlab0
-          - distro: debian
-            version: sid
-            playbook: k8s_gitlab1
-          - distro: debian
-            version: sid
-            playbook: k8s_gitlab_kind0
-          - distro: debian
-            version: sid
-            playbook: k8s_gitlab_kind1
-          - distro: debian
-            version: sid
-            playbook: k8s_gitlab_kind2
-          - distro: debian
-            version: sid
-            playbook: k8s_gitlab_kind3
-          - distro: debian
-            version: sid
-            playbook: sylva_demo
-          - distro: debian
-            version: sid
-            playbook: sylva_demo2
-    steps:
+        distro: [debian]
+        version: [sid]
+        image: [debian:sid]
+        playbook: &playbooks
+          - all
+          - proxy
+          - proxy2
+          - radosgw
+          - nexus
+          - repo
+          - twice
+          - macro
+          - branch
+          - jjb
+          - https
+          - https2
+          - properties
+          - gitlab.insert
+          - jenkins_kind
+          - jenkins_kind2
+          - gitlab_kind
+          - chainedci
+          - kubernetes0
+          - kubernetes1
+          - kubernetes2
+          - proxy_kubernetes
+          - proxy_kubernetes2
+          - k8s_jenkins_kind0
+          - k8s_jenkins_kind1
+          - k8s_jenkins_kind2
+          - k8s_jenkins_kind3
+          - k8s_gitlab0
+          - k8s_gitlab1
+          - k8s_gitlab_kind0
+          - k8s_gitlab_kind1
+          - k8s_gitlab_kind2
+          - k8s_gitlab_kind3
+          - sylva_demo
+          - sylva_demo2
+    steps: &steps
       - name: Checkout
         uses: actions/checkout@v5
 
@@ -140,22 +76,126 @@ jobs:
 
       - name: Run XtestingCI
         env:
+          IMAGE: ${{ matrix.image }}
           DISTRO: ${{ matrix.distro }}
           VERSION: ${{ matrix.version }}
-          PLAYBOOK: ${{ matrix.playbook }}
         run: |
+          if [ "${DISTRO}" = "alpine" ]; then
+            SHELL=ash
+          else
+            SHELL=bash
+          fi
           docker run --rm --privileged --network host \
-            -e PLAYBOOK \
+            -e PLAYBOOK -e DISTRO -e VERSION \
             -v "${GITHUB_WORKSPACE}:/root/.ansible/roles/collivier.xtesting" \
             -v /data:/data \
             -v /run:/run \
-            "${DISTRO}:${VERSION}" bash -c '
+            "${IMAGE}" "${SHELL}" -c '
               set -e
-              apt-get update
-              DEBIAN_FRONTEND=noninteractive apt-get \
-                -o DPkg::Lock::Timeout=300 install git curl sudo ansible -y
-              ansible-galaxy collection install -f --no-cache \
+              case "${DISTRO}" in
+                debian|ubuntu)
+                  apt-get update
+                  case "${DISTRO}-${VERSION}" in
+                    debian-bullseye|ubuntu-focal|ubuntu-jammy)
+                      DEBIAN_FRONTEND=noninteractive apt-get \
+                        -o DPkg::Lock::Timeout=300 install \
+                        git curl sudo python3-pip -y
+                      pip3 install ansible ;;
+                    *)
+                      DEBIAN_FRONTEND=noninteractive apt-get \
+                        -o DPkg::Lock::Timeout=300 install \
+                        git curl sudo ansible -y ;;
+                  esac ;;
+                alpine)
+                  apk add ansible git curl sudo ;;
+                rockylinux)
+                  yum install epel-release -y
+                  case "${VERSION}" in
+                    10)
+                      yum install --allowerasing \
+                        ansible-core git curl-full sudo -y \
+                        ansible-collection-community-general \
+                        ansible-collection-ansible-posix \
+                        ansible-collection-containers-podman ;;
+                    *)
+                      yum install --allowerasing \
+                        ansible git curl-full sudo -y ;;
+                  esac ;;
+              esac
+              ansible-galaxy collection install -f \
                 -r /root/.ansible/roles/collivier.xtesting/requirements.yml
               ansible-playbook -vvvv \
                 "/root/.ansible/roles/collivier.xtesting/tests/${PLAYBOOK}.yml"
             '
+
+  xtesting-ci-all:
+    name: ${{ matrix.distro }}-${{ matrix.version }}-all
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PLAYBOOK: all
+    strategy:
+      fail-fast: false
+      matrix:
+        include: &distros
+          - distro: debian
+            version: bullseye
+            image: debian:bullseye
+          - distro: debian
+            version: bookworm
+            image: debian:bookworm
+          - distro: debian
+            version: trixie
+            image: debian:trixie
+          - distro: debian
+            version: forky
+            image: debian:forky
+          - distro: debian
+            version: sid
+            image: debian:sid
+          - distro: ubuntu
+            version: focal
+            image: ubuntu:focal
+          - distro: ubuntu
+            version: jammy
+            image: ubuntu:jammy
+          - distro: ubuntu
+            version: noble
+            image: ubuntu:noble
+          - distro: ubuntu
+            version: plucky
+            image: ubuntu:plucky
+          - distro: ubuntu
+            version: questing
+            image: ubuntu:questing
+          - distro: alpine
+            version: "3.18"
+            image: alpine:3.18
+          - distro: alpine
+            version: "3.19"
+            image: alpine:3.19
+          - distro: alpine
+            version: "3.20"
+            image: alpine:3.20
+          - distro: alpine
+            version: "3.21"
+            image: alpine:3.21
+          - distro: alpine
+            version: "3.22"
+            image: alpine:3.22
+          - distro: alpine
+            version: "3.23"
+            image: alpine:3.23
+          - distro: alpine
+            version: edge
+            image: alpine:edge
+          - distro: rockylinux
+            version: "8"
+            image: rockylinux/rockylinux:8
+          - distro: rockylinux
+            version: "9"
+            image: rockylinux/rockylinux:9
+          - distro: rockylinux
+            version: "10"
+            image: rockylinux/rockylinux:10
+    steps: *steps
