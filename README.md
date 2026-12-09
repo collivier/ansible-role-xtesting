@@ -89,14 +89,6 @@ package is too old. It should be installed via pip in Ubuntu as well to avoid
 mismatches between ansible and virtualenv Ubuntu packages. It should be noted
 that git is only needed for the following playbooks.
 
-Install dependencies (Debian Bullseye):
-```bash
-sudo apt update -y && sudo apt install git -y
-[ -z "$VIRTUAL_ENV" ] && sudo apt install python3-pip -y && sudo pip3 install ansible
-ansible-galaxy install collivier.xtesting
-ansible-galaxy collection install community.kubernetes
-```
-
 Install dependencies (Debian Bookworm):
 ```bash
 sudo apt update -y && sudo apt install git -y
@@ -121,15 +113,6 @@ ansible-galaxy install collivier.xtesting
 ansible-galaxy collection install community.kubernetes
 ```
 
-Install dependencies (Ubuntu Focal):
-```bash
-sudo apt update -y && sudo apt install git -y
-[ -z "$VIRTUAL_ENV" ] && sudo apt install python3-pip -y && sudo pip3 install ansible
-ansible-galaxy install collivier.xtesting
-ansible-galaxy collection install community.kubernetes
-ansible-galaxy collection install -f community.docker
-```
-
 Install dependencies (Ubuntu Jammy):
 ```bash
 sudo apt update -y && sudo apt install git -y
@@ -144,15 +127,6 @@ sudo apt update -y && sudo apt install git -y
 [ -z "$VIRTUAL_ENV" ] && sudo apt install ansible -y
 ansible-galaxy install collivier.xtesting
 ansible-galaxy collection install community.kubernetes
-```
-
-Install dependencies (Ubuntu Oracular):
-```bash
-sudo apt update -y && sudo apt install git -y
-[ -z "$VIRTUAL_ENV" ] && sudo apt install ansible -y
-ansible-galaxy install collivier.xtesting
-ansible-galaxy collection install community.kubernetes
-ansible-galaxy collection install -f community.docker
 ```
 
 Install dependencies (Ubuntu Plucky):

@@ -6,33 +6,17 @@
     - ansible_facts.python.version.major==2
 - name: Check Debian version
   ansible.builtin.fail:
-    msg: Only Debian 11 and newer are supported
-  when:
-    - ansible_facts.distribution == 'Debian' and
-        ansible_facts.distribution_major_version|int > 0 and
-        ansible_facts.distribution_major_version|int < 11
-- name: Check Ubuntu version
-  ansible.builtin.fail:
-    msg: Only Ubuntu 20 and newer are supported
-  when:
-    - ansible_facts.distribution == 'Ubuntu' and
-        ansible_facts.distribution_major_version|int < 20
-- name: Check if Ceph is able to discover the network settings
-  ansible.builtin.fail:
-    msg: Ceph is unable to discover the network settings when Debian 11 podman
+    msg: Only Debian 12 and newer are supported
   when:
     - ansible_facts.distribution == 'Debian' and
         ansible_facts.distribution_major_version|int > 0 and
         ansible_facts.distribution_major_version|int < 12
-    - radosgw_deploy
-    - use_podman
-- name: Check Ubuntu podman support
+- name: Check Ubuntu version
   ansible.builtin.fail:
-    msg: Only Ubuntu 22 and newer support podman
+    msg: Only Ubuntu 22 and newer are supported
   when:
     - ansible_facts.distribution == 'Ubuntu' and
         ansible_facts.distribution_major_version|int < 22
-    - use_podman
 - name: Set break-system-packages in pip args
   ansible.builtin.set_fact:
     pip_extra_args: "{{ ' '.join((pip_extra_args, '--break-system-packages')) }}"
@@ -208,12 +192,8 @@
     extra_args: '{{ pip_extra_args }}'
   when:
     - jenkins_deploy or jenkins_configure or jenkins_create_jobs
-    - (ansible_facts.distribution == 'Debian' and
-        ansible_facts.distribution_major_version|int == 11) or
-      (ansible_facts.distribution == 'Ubuntu' and
-        ansible_facts.distribution_major_version|int == 20) or
-      (ansible_facts.distribution == 'Ubuntu' and
-        ansible_facts.distribution_major_version|int == 24)
+    - ansible_facts.distribution == 'Ubuntu' and
+        ansible_facts.distribution_major_version|int == 24
 - name: Install jenkins-job-builder
   become: true
   ansible.builtin.apt:
@@ -226,10 +206,6 @@
   until: apt_res is success
   when:
     - jenkins_deploy or jenkins_configure
-    - not (ansible_facts.distribution == 'Debian' and
-        ansible_facts.distribution_major_version|int == 11)
-    - not (ansible_facts.distribution == 'Ubuntu' and
-        ansible_facts.distribution_major_version|int == 20)
     - not (ansible_facts.distribution == 'Ubuntu' and
         ansible_facts.distribution_major_version|int == 24)
 - name: Install python3-jmespath

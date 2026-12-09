@@ -13,17 +13,14 @@ galaxy_info:
   platforms:
     - name: "Debian"
       versions:
-        - bullseye
         - bookworm
         - trixie
         - forky
         - sid
     - name: "Ubuntu"
       versions:
-        - focal
         - jammy
         - noble
-        - oracular
         - plucky
         - questing
     - name: "EL"
