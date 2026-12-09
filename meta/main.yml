@@ -23,6 +23,8 @@ galaxy_info:
         - noble
         - plucky
         - questing
+        - resolute
+        - stonking
     - name: "EL"
       versions:
         - '8'
@@ -36,6 +38,8 @@ galaxy_info:
         - '3.21'
         - '3.22'
         - '3.23'
+        - '3.24'
+        - '3.25'
         - edge
   galaxy_tags: []
 dependencies: []

@@ -169,6 +169,12 @@ jobs:
           - distro: ubuntu
             version: questing
             image: ubuntu:questing
+          - distro: ubuntu
+            version: resolute
+            image: ubuntu:resolute
+          - distro: ubuntu
+            version: stonking
+            image: ubuntu:stonking
           - distro: alpine
             version: "3.18"
             image: alpine:3.18
@@ -187,6 +193,12 @@ jobs:
           - distro: alpine
             version: "3.23"
             image: alpine:3.23
+          - distro: alpine
+            version: "3.24"
+            image: alpine:3.24
+          - distro: alpine
+            version: "3.25"
+            image: alpine:3.25
           - distro: alpine
             version: edge
             image: alpine:edge

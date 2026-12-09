@@ -144,6 +144,22 @@ ansible-galaxy install collivier.xtesting
 ansible-galaxy collection install community.kubernetes
 ```
 
+Install dependencies (Ubuntu Resolute):
+```bash
+sudo apt update -y && sudo apt install git -y
+[ -z "$VIRTUAL_ENV" ] && sudo apt install ansible -y
+ansible-galaxy install collivier.xtesting
+ansible-galaxy collection install community.kubernetes
+```
+
+Install dependencies (Ubuntu Stonking):
+```bash
+sudo apt update -y && sudo apt install git -y
+[ -z "$VIRTUAL_ENV" ] && sudo apt install ansible -y
+ansible-galaxy install collivier.xtesting
+ansible-galaxy collection install community.kubernetes
+```
+
 Install dependencies (Rocky Linux 8):
 ```bash
 sudo yum install epel-release git -y
@@ -215,6 +231,22 @@ ansible-galaxy collection install community.kubernetes
 ```
 
 **Install dependencies (Alpine 3.23):**
+```bash
+sudo apk update && sudo apk add git
+[ -z "$VIRTUAL_ENV" ] && sudo apk add ansible
+ansible-galaxy install collivier.xtesting
+ansible-galaxy collection install community.kubernetes
+```
+
+Install dependencies (Alpine 3.24):
+```bash
+sudo apk update && sudo apk add git
+[ -z "$VIRTUAL_ENV" ] && sudo apk add ansible
+ansible-galaxy install collivier.xtesting
+ansible-galaxy collection install community.kubernetes
+```
+
+Install dependencies (Alpine 3.25):
 ```bash
 sudo apk update && sudo apk add git
 [ -z "$VIRTUAL_ENV" ] && sudo apk add ansible
