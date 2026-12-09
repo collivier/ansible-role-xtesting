@@ -16,7 +16,106 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  prepare-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      sid: ${{ steps.m.outputs.sid }}
+      distros_all: ${{ steps.m.outputs.distros_all }}
+      f1: ${{ steps.m.outputs.f1 }}
+      f2: ${{ steps.m.outputs.f2 }}
+      f3: ${{ steps.m.outputs.f3 }}
+    steps:
+      - id: m
+        name: Build matrices
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          distros = [
+            ("debian", "bookworm", "debian:bookworm"),
+            ("debian", "trixie", "debian:trixie"),
+            ("debian", "forky", "debian:forky"),
+            ("debian", "sid", "debian:sid"),
+            ("ubuntu", "jammy", "ubuntu:jammy"),
+            ("ubuntu", "noble", "ubuntu:noble"),
+            ("ubuntu", "plucky", "ubuntu:plucky"),
+            ("ubuntu", "questing", "ubuntu:questing"),
+            ("ubuntu", "resolute", "ubuntu:resolute"),
+            ("ubuntu", "stonking", "ubuntu:stonking"),
+            ("alpine", "3.18", "alpine:3.18"),
+            ("alpine", "3.19", "alpine:3.19"),
+            ("alpine", "3.20", "alpine:3.20"),
+            ("alpine", "3.21", "alpine:3.21"),
+            ("alpine", "3.22", "alpine:3.22"),
+            ("alpine", "3.23", "alpine:3.23"),
+            ("alpine", "3.24", "alpine:3.24"),
+            ("alpine", "3.25", "alpine:3.25"),
+            ("alpine", "edge", "alpine:edge"),
+            ("rockylinux", "8", "rockylinux/rockylinux:8"),
+            ("rockylinux", "9", "rockylinux/rockylinux:9"),
+            ("rockylinux", "10", "rockylinux/rockylinux:10"),
+          ]
+          playbooks = [
+            "all",
+            "proxy",
+            "proxy2",
+            "radosgw",
+            "nexus",
+            "repo",
+            "twice",
+            "macro",
+            "branch",
+            "jjb",
+            "https",
+            "https2",
+            "properties",
+            "gitlab.insert",
+            "jenkins_kind",
+            "jenkins_kind2",
+            "gitlab_kind",
+            "chainedci",
+            "kubernetes0",
+            "kubernetes1",
+            "kubernetes2",
+            "proxy_kubernetes",
+            "proxy_kubernetes2",
+            "k8s_jenkins_kind0",
+            "k8s_jenkins_kind1",
+            "k8s_jenkins_kind2",
+            "k8s_jenkins_kind3",
+            "k8s_gitlab0",
+            "k8s_gitlab1",
+            "k8s_gitlab_kind0",
+            "k8s_gitlab_kind1",
+            "k8s_gitlab_kind2",
+            "k8s_gitlab_kind3",
+            "sylva_demo",
+            "sylva_demo2",
+          ]
+          sid = [
+            {"distro": "debian", "version": "sid",
+             "image": "debian:sid", "playbook": p}
+            for p in playbooks
+          ]
+          distros_all = [
+            {"distro": d, "version": v, "image": i, "playbook": "all"}
+            for d, v, i in distros
+            if not (d == "debian" and v == "sid")
+          ]
+          full = [
+            {"distro": d, "version": v, "image": i, "playbook": p}
+            for d, v, i in distros for p in playbooks
+            if not (d == "debian" and v == "sid") and p != "all"
+          ]
+          print("sid=" + json.dumps(sid))
+          print("distros_all=" + json.dumps(distros_all))
+          for n in range(3):
+            chunk = full[n * 256:(n + 1) * 256]
+            print(f"f{n + 1}=" + json.dumps(chunk))
+          PY
+
   xtesting-ci-sid:
+    needs: prepare-matrix
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     name: >-
       ${{ matrix.distro }}-${{ matrix.version }}-${{ matrix.playbook }}
     runs-on: ubuntu-latest
@@ -26,45 +125,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        distro: [debian]
-        version: [sid]
-        image: [debian:sid]
-        playbook: &playbooks
-          - all
-          - proxy
-          - proxy2
-          - radosgw
-          - nexus
-          - repo
-          - twice
-          - macro
-          - branch
-          - jjb
-          - https
-          - https2
-          - properties
-          - gitlab.insert
-          - jenkins_kind
-          - jenkins_kind2
-          - gitlab_kind
-          - chainedci
-          - kubernetes0
-          - kubernetes1
-          - kubernetes2
-          - proxy_kubernetes
-          - proxy_kubernetes2
-          - k8s_jenkins_kind0
-          - k8s_jenkins_kind1
-          - k8s_jenkins_kind2
-          - k8s_jenkins_kind3
-          - k8s_gitlab0
-          - k8s_gitlab1
-          - k8s_gitlab_kind0
-          - k8s_gitlab_kind1
-          - k8s_gitlab_kind2
-          - k8s_gitlab_kind3
-          - sylva_demo
-          - sylva_demo2
+        include: ${{ fromJSON(needs.prepare-matrix.outputs.sid) }}
     steps: &steps
       - name: Checkout
         uses: actions/checkout@v5
@@ -136,79 +197,66 @@ jobs:
             '
 
   xtesting-ci-all:
+    needs: prepare-matrix
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     name: ${{ matrix.distro }}-${{ matrix.version }}-all
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
-      PLAYBOOK: all
+      PLAYBOOK: ${{ matrix.playbook }}
     strategy:
       fail-fast: false
       matrix:
-        include: &distros
-          - distro: debian
-            version: bookworm
-            image: debian:bookworm
-          - distro: debian
-            version: trixie
-            image: debian:trixie
-          - distro: debian
-            version: forky
-            image: debian:forky
-          - distro: debian
-            version: sid
-            image: debian:sid
-          - distro: ubuntu
-            version: jammy
-            image: ubuntu:jammy
-          - distro: ubuntu
-            version: noble
-            image: ubuntu:noble
-          - distro: ubuntu
-            version: plucky
-            image: ubuntu:plucky
-          - distro: ubuntu
-            version: questing
-            image: ubuntu:questing
-          - distro: ubuntu
-            version: resolute
-            image: ubuntu:resolute
-          - distro: ubuntu
-            version: stonking
-            image: ubuntu:stonking
-          - distro: alpine
-            version: "3.18"
-            image: alpine:3.18
-          - distro: alpine
-            version: "3.19"
-            image: alpine:3.19
-          - distro: alpine
-            version: "3.20"
-            image: alpine:3.20
-          - distro: alpine
-            version: "3.21"
-            image: alpine:3.21
-          - distro: alpine
-            version: "3.22"
-            image: alpine:3.22
-          - distro: alpine
-            version: "3.23"
-            image: alpine:3.23
-          - distro: alpine
-            version: "3.24"
-            image: alpine:3.24
-          - distro: alpine
-            version: "3.25"
-            image: alpine:3.25
-          - distro: alpine
-            version: edge
-            image: alpine:edge
-          - distro: rockylinux
-            version: "8"
-            image: rockylinux/rockylinux:8
-          - distro: rockylinux
-            version: "9"
-            image: rockylinux/rockylinux:9
-          - distro: rockylinux
-            version: "10"
-            image: rockylinux/rockylinux:10
+        include: ${{ fromJSON(needs.prepare-matrix.outputs.distros_all) }}
+    steps: *steps
+
+  xtesting-ci-full-1:
+    needs: prepare-matrix
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch'
+    name: >-
+      ${{ matrix.distro }}-${{ matrix.version }}-${{ matrix.playbook }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PLAYBOOK: ${{ matrix.playbook }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prepare-matrix.outputs.f1) }}
+    steps: *steps
+
+  xtesting-ci-full-2:
+    needs: prepare-matrix
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch'
+    name: >-
+      ${{ matrix.distro }}-${{ matrix.version }}-${{ matrix.playbook }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PLAYBOOK: ${{ matrix.playbook }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prepare-matrix.outputs.f2) }}
+    steps: *steps
+
+  xtesting-ci-full-3:
+    needs: prepare-matrix
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch'
+    name: >-
+      ${{ matrix.distro }}-${{ matrix.version }}-${{ matrix.playbook }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PLAYBOOK: ${{ matrix.playbook }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prepare-matrix.outputs.f3) }}
     steps: *steps
