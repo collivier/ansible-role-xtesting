@@ -135,6 +135,18 @@ jobs:
           sudo mkdir -p /data
           docker info
 
+      - name: Dump runner state
+        run: |
+          echo "::group::Root processes"
+          sudo ps -eo pid,ppid,user,stat,args --forest || ps aux
+          echo "::endgroup::"
+          echo "::group::Listening ports and owners"
+          sudo ss -tulpn || sudo netstat -tulpn || true
+          echo "::endgroup::"
+          echo "::group::Docker containers"
+          docker ps -a --no-trunc || true
+          echo "::endgroup::"
+
       - name: Run XtestingCI
         env:
           IMAGE: ${{ matrix.image }}
