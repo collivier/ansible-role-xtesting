@@ -76,6 +76,15 @@
     use_backend: '{{ yum_use_backend }}'
   when:
     - ansible_facts.distribution_major_version | int >= 9
+- name: Upgrade expat for python3.12
+  become: true
+  ansible.builtin.yum:
+    name: expat
+    state: latest
+    update_cache: true
+    use_backend: '{{ yum_use_backend }}'
+  when:
+    - ansible_facts.distribution_major_version | int <= 8
 - name: Install packaging via pip
   become: "{{ not lookup('env', 'VIRTUAL_ENV') }}"
   ansible.builtin.command:
