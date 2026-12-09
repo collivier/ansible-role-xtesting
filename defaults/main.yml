@@ -408,15 +408,7 @@ install_tox_deps: |
   DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 \
     dist-upgrade -y && \
   DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 install \
-    wget python3-pip tox -y && \
-  wget -O- \
-    https://people.debian.org/~paravoid/python-all/unofficial-python-all.asc \
-      | apt-key add - && \
-  echo "deb http://people.debian.org/~paravoid/python-all buster main" \
-    | tee /etc/apt/sources.list.d/python-all.list && \
-  apt-get -o DPkg::Lock::Timeout=300 update && \
-  DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 install \
-    python3.8 python3.8-dev -y
+    python3-pip tox -y
 
 # Alpine (opnfv/xtesting-jenkins:lts-alpine)
 # install_trivy_deps: apk add --update curl

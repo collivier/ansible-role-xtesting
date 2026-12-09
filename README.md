@@ -83,10 +83,9 @@ pip install ansible
 
 ## Install dependencies
 
-Xtesting Continous Integration helper only depends on ansible>=2.9. In case of
-Debian Buster, ansible should be installed via pip as the official Debian
-package is too old. It should be installed via pip in Ubuntu as well to avoid
-mismatches between ansible and virtualenv Ubuntu packages. It should be noted
+Xtesting Continous Integration helper only depends on ansible. The
+distribution package is preferred and ansible is installed via pip only when
+the distribution package is too old (e.g. Ubuntu Jammy). It should be noted
 that git is only needed for the following playbooks.
 
 Install dependencies (Debian Bookworm):
