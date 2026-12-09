@@ -78,9 +78,12 @@
     - ansible_facts.distribution_major_version | int >= 9
 - name: Install packaging via pip
   become: "{{ not lookup('env', 'VIRTUAL_ENV') }}"
-  ansible.builtin.pip:
-    name: packaging<=24.2
-    extra_args: '{{ pip_extra_args }}'
+  ansible.builtin.command:
+    cmd: >-
+      python3.12 -m pip install {{ pip_extra_args }}
+      'packaging<=24.2'
+  register: packaging_install
+  changed_when: "'Successfully installed' in packaging_install.stdout"
   when:
     - ansible_facts.distribution_major_version | int <= 8
 - name: Populate service ansible_facts
