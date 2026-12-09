@@ -96,7 +96,7 @@ jobs:
                 debian|ubuntu)
                   apt-get update
                   case "${DISTRO}-${VERSION}" in
-                    debian-bullseye|ubuntu-jammy)
+                    ubuntu-jammy)
                       DEBIAN_FRONTEND=noninteractive apt-get \
                         -o DPkg::Lock::Timeout=300 install \
                         git curl sudo python3-pip -y
@@ -145,9 +145,6 @@ jobs:
       fail-fast: false
       matrix:
         include: &distros
-          - distro: debian
-            version: bullseye
-            image: debian:bullseye
           - distro: debian
             version: bookworm
             image: debian:bookworm
