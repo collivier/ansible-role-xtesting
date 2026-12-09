@@ -96,7 +96,7 @@ jobs:
                 debian|ubuntu)
                   apt-get update
                   case "${DISTRO}-${VERSION}" in
-                    debian-bullseye|ubuntu-focal|ubuntu-jammy)
+                    debian-bullseye|ubuntu-jammy)
                       DEBIAN_FRONTEND=noninteractive apt-get \
                         -o DPkg::Lock::Timeout=300 install \
                         git curl sudo python3-pip -y
@@ -153,9 +153,6 @@ jobs:
           - distro: debian
             version: sid
             image: debian:sid
-          - distro: ubuntu
-            version: focal
-            image: ubuntu:focal
           - distro: ubuntu
             version: jammy
             image: ubuntu:jammy
