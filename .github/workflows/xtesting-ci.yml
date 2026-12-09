@@ -107,7 +107,14 @@ jobs:
                         git curl sudo ansible -y ;;
                   esac ;;
                 alpine)
-                  apk add ansible git curl sudo ;;
+                  apk add git curl sudo
+                  case "${VERSION}" in
+                    3.18)
+                      apk add py3-pip
+                      pip3 install --break-system-packages ansible ;;
+                    *)
+                      apk add ansible ;;
+                  esac ;;
                 rockylinux)
                   yum install epel-release -y
                   case "${VERSION}" in
