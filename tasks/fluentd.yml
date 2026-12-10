@@ -19,8 +19,8 @@
     volumes:
       - '{{ prefix }}/fluentd:/fluentd/log'
     published_ports:
-      - '{{ fluentd_port }}:24224'
-      - '{{ fluentd_port }}:24224/udp'
+      - '{{ fluentd_listen_address }}:{{ fluentd_port }}:24224'
+      - '{{ fluentd_listen_address }}:{{ fluentd_port }}:24224/udp'
     container_default_behavior: no_defaults
   notify:
     - Wait Fluentd
@@ -39,8 +39,8 @@
     volumes:
       - '{{ prefix }}/fluentd:/fluentd/log'
     published_ports:
-      - '{{ fluentd_port }}:24224'
-      - '{{ fluentd_port }}:24224/udp'
+      - '{{ fluentd_listen_address }}:{{ fluentd_port }}:24224'
+      - '{{ fluentd_listen_address }}:{{ fluentd_port }}:24224/udp'
   notify:
     - Wait Fluentd
   when:

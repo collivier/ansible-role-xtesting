@@ -12,8 +12,8 @@
     restart_policy: 'no'
     command: demo
     published_ports:
-      - '{{ radosgw_port }}:{{ radosgw_port }}'
-      - '{{ nano_port }}:5000'
+      - '{{ radosgw_listen_address }}:{{ radosgw_port }}:{{ radosgw_port }}'
+      - '{{ radosgw_listen_address }}:{{ nano_port }}:5000'
     env:
       NETWORK_AUTO_DETECT: '4'
       CEPH_DEMO_UID: xtesting
@@ -44,8 +44,8 @@
     network: '{{ podman_network }}'
     command: demo
     published_ports:
-      - '{{ radosgw_port }}:{{ radosgw_port }}'
-      - '{{ nano_port }}:5000'
+      - '{{ radosgw_listen_address }}:{{ radosgw_port }}:{{ radosgw_port }}'
+      - '{{ radosgw_listen_address }}:{{ nano_port }}:5000'
     env:
       NETWORK_AUTO_DETECT: '4'
       CEPH_DEMO_UID: xtesting

@@ -9,58 +9,58 @@ nodes:
         kind: ClusterConfiguration
         apiServer:
           extraArgs:
-            service-node-port-range: "80-50000"
+            service-node-port-range: "{{ gitlab_port }}-{{ jenkins_jnlp_port }}"
       - |
         kind: InitConfiguration
         nodeRegistration:
           kubeletExtraArgs:
             node-labels: "ingress-ready=true"
     extraPortMappings:
-      - containerPort: 80
-        hostPort: 80
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 443
-        hostPort: 443
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 3000
-        hostPort: 3000
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 5432
-        hostPort: 5432
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 5601
-        hostPort: 5601
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 8000
-        hostPort: 8000
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 8080
-        hostPort: 8080
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 8086
-        hostPort: 8086
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 8181
-        hostPort: 8181
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 9000
-        hostPort: 9000
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 9001
-        hostPort: 9001
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 9200
-        hostPort: 9200
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 27017
-        hostPort: 27017
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 32022
-        hostPort: 32022
-        listenAddress: "{{ ipaddress }}"
-      - containerPort: 50000
-        hostPort: 50000
-        listenAddress: "{{ ipaddress }}"
+      - listenAddress: "{{ docker_listen_address }}"
+        containerPort: {{ gitlab_port }}
+        hostPort: {{ gitlab_port }}
+      - listenAddress: "{{ docker_listen_address }}"
+        containerPort: {{ nginx_port }}
+        hostPort: {{ nginx_port }}
+      - listenAddress: "{{ grafana_listen_address }}"
+        containerPort: {{ grafana_port }}
+        hostPort: {{ grafana_port }}
+      - listenAddress: "{{ postgres_listen_address }}"
+        containerPort: {{ postgres_port }}
+        hostPort: {{ postgres_port }}
+      - listenAddress: "{{ kibana_listen_address }}"
+        containerPort: {{ kibana_port }}
+        hostPort: {{ kibana_port }}
+      - listenAddress: "{{ testapi_listen_address }}"
+        containerPort: {{ testapi_port }}
+        hostPort: {{ testapi_port }}
+      - listenAddress: "{{ jenkins_listen_address }}"
+        containerPort: {{ jenkins_port }}
+        hostPort: {{ jenkins_port }}
+      - listenAddress: "{{ influxdb_listen_address }}"
+        containerPort: {{ influxdb_port }}
+        hostPort: {{ influxdb_port }}
+      - listenAddress: "{{ s3www_listen_address }}"
+        containerPort: {{ s3www_port }}
+        hostPort: {{ s3www_port }}
+      - listenAddress: "{{ minio_listen_address }}"
+        containerPort: {{ minio_port }}
+        hostPort: {{ minio_port }}
+      - listenAddress: "{{ minio_listen_address }}"
+        containerPort: {{ minio_console_port }}
+        hostPort: {{ minio_console_port }}
+      - listenAddress: "{{ elasticsearch_listen_address }}"
+        containerPort: {{ elasticsearch_port }}
+        hostPort: {{ elasticsearch_port }}
+      - listenAddress: "{{ mongo_listen_address }}"
+        containerPort: {{ mongo_port }}
+        hostPort: {{ mongo_port }}
+      - listenAddress: "{{ gitlab_listen_address }}"
+        containerPort: {{ gitlab_shell_port }}
+        hostPort: {{ gitlab_shell_port }}
+      - listenAddress: "{{ jenkins_listen_address }}"
+        containerPort: {{ jenkins_jnlp_port }}
+        hostPort: {{ jenkins_jnlp_port }}
 {% for i in range(kubernetes_kind_workers | int) %}
   - role: worker
     image: kindest/node:v1.37.0

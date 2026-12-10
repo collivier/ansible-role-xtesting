@@ -17,7 +17,7 @@
     recreate: '{{ docker_recreate }}'
     restart_policy: '{{ docker_restart_policy }}'
     published_ports:
-      - '{{ nexus_port }}:8081'
+      - '{{ nexus_listen_address }}:{{ nexus_port }}:8081'
     volumes:
       - '{{ prefix }}/nexus:/nexus-data'
     container_default_behavior: no_defaults
@@ -36,7 +36,7 @@
     cgroups: '{{ podman_cgroups }}'
     network: '{{ podman_network }}'
     published_ports:
-      - '{{ nexus_port }}:8081'
+      - '{{ nexus_listen_address }}:{{ nexus_port }}:8081'
     volumes:
       - '{{ prefix }}/nexus:/nexus-data'
   notify:

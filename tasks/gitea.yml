@@ -17,8 +17,8 @@
     recreate: '{{ docker_recreate }}'
     restart_policy: '{{ docker_restart_policy }}'
     published_ports:
-      - '{{ gitea_port }}:3000'
-      - '{{ gitea_ssh_port }}:222'
+      - '{{ gitea_listen_address }}:{{ gitea_port }}:3000'
+      - '{{ gitea_listen_address }}:{{ gitea_ssh_port }}:222'
     volumes:
       - '{{ prefix }}/gitea:/data'
     env:
@@ -42,8 +42,8 @@
     cgroups: '{{ podman_cgroups }}'
     network: '{{ podman_network }}'
     published_ports:
-      - '{{ gitea_port }}:3000'
-      - '{{ gitea_ssh_port }}:222'
+      - '{{ gitea_listen_address }}:{{ gitea_port }}:3000'
+      - '{{ gitea_listen_address }}:{{ gitea_ssh_port }}:222'
     volumes:
       - '{{ prefix }}/gitea:/data'
     env:

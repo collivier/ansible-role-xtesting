@@ -17,7 +17,7 @@
     recreate: '{{ docker_recreate }}'
     restart_policy: '{{ docker_restart_policy }}'
     published_ports:
-      - '{{ postgres_port }}:5432'
+      - '{{ postgres_listen_address }}:{{ postgres_port }}:5432'
     volumes:
       - '{{ prefix }}/postgres:/var/lib/postgresql/data'
     env:
@@ -41,7 +41,7 @@
     cgroups: '{{ podman_cgroups }}'
     network: '{{ podman_network }}'
     published_ports:
-      - '{{ postgres_port }}:5432'
+      - '{{ postgres_listen_address }}:{{ postgres_port }}:5432'
     volumes:
       - '{{ prefix }}/postgres:/var/lib/postgresql/data'
     env:

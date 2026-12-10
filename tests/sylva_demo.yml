@@ -81,6 +81,7 @@
       use_kubernetes: true
       jenkins_deploy: false
       registry_deploy: true
+      registry_listen_address: '0.0.0.0'
       gitlab_configure: true
       gitlab_privaterunner_deploy: true
       gitlab_root_password: s1lva23456

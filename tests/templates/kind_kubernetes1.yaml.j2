@@ -1,0 +1,63 @@
+---
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0
+    kubeadmConfigPatches:
+      - |
+        kind: ClusterConfiguration
+        apiServer:
+          extraArgs:
+            service-node-port-range: "{{ gitlab_port }}-{{ jenkins_jnlp_port }}"
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "ingress-ready=true"
+    extraPortMappings:
+      - listenAddress: "{{ docker_listen_address }}"
+        containerPort: {{ gitlab_port }}
+        hostPort: {{ gitlab_port }}
+      - listenAddress: "{{ docker_listen_address }}"
+        containerPort: {{ nginx_port }}
+        hostPort: {{ nginx_port }}
+      - listenAddress: "{{ grafana_listen_address }}"
+        containerPort: {{ grafana_port }}
+        hostPort: {{ grafana_port }}
+      - listenAddress: "{{ postgres_listen_address }}"
+        containerPort: {{ postgres_port }}
+        hostPort: {{ postgres_port }}
+      - listenAddress: "{{ kibana_listen_address }}"
+        containerPort: {{ kibana_port }}
+        hostPort: {{ kibana_port }}
+      - listenAddress: "{{ testapi_listen_address }}"
+        containerPort: {{ testapi_port }}
+        hostPort: {{ testapi_port }}
+      - listenAddress: "{{ jenkins_listen_address }}"
+        containerPort: {{ jenkins_port }}
+        hostPort: {{ jenkins_port }}
+      - listenAddress: "{{ influxdb_listen_address }}"
+        containerPort: {{ influxdb_port }}
+        hostPort: {{ influxdb_port }}
+      - listenAddress: "{{ s3www_listen_address }}"
+        containerPort: {{ s3www_port }}
+        hostPort: {{ s3www_port }}
+      - listenAddress: "{{ minio_listen_address }}"
+        containerPort: {{ minio_port }}
+        hostPort: {{ minio_port }}
+      - listenAddress: "{{ minio_listen_address }}"
+        containerPort: {{ minio_console_port }}
+        hostPort: {{ minio_console_port }}
+      - listenAddress: "{{ elasticsearch_listen_address }}"
+        containerPort: {{ elasticsearch_port }}
+        hostPort: {{ elasticsearch_port }}
+      - listenAddress: "{{ mongo_listen_address }}"
+        containerPort: {{ mongo_port }}
+        hostPort: {{ mongo_port }}
+      - listenAddress: "{{ gitlab_listen_address }}"
+        containerPort: {{ gitlab_shell_port }}
+        hostPort: {{ gitlab_shell_port }}
+      - listenAddress: "{{ jenkins_listen_address }}"
+        containerPort: {{ jenkins_jnlp_port }}
+        hostPort: {{ jenkins_jnlp_port }}

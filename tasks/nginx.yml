@@ -73,7 +73,7 @@
     recreate: '{{ docker_recreate }}'
     restart_policy: '{{ docker_restart_policy }}'
     published_ports:
-      - '{{ nginx_port }}:443'
+      - '{{ nginx_listen_address }}:{{ nginx_port }}:443'
     volumes:
       - '{{ prefix }}/nginx/default.conf:/etc/nginx/conf.d/default.conf'
       - '{{ prefix }}/nginx/xtesting.crt:/xtesting.crt'
@@ -95,7 +95,7 @@
     cgroups: '{{ podman_cgroups }}'
     network: '{{ podman_network }}'
     published_ports:
-      - '{{ nginx_port }}:443'
+      - '{{ nginx_listen_address }}:{{ nginx_port }}:443'
     volumes:
       - '{{ prefix }}/nginx/default.conf:/etc/nginx/conf.d/default.conf'
       - '{{ prefix }}/nginx/xtesting.crt:/xtesting.crt'

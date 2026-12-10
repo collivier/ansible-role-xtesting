@@ -10,7 +10,7 @@
     restart_policy: '{{ docker_restart_policy }}'
     capabilities: IPC_LOCK
     published_ports:
-      - '{{ vault_port }}:{{ vault_port }}'
+      - '{{ vault_listen_address }}:{{ vault_port }}:{{ vault_port }}'
     env:
       VAULT_DEV_ROOT_TOKEN_ID: xtesting
     container_default_behavior: no_defaults
@@ -33,7 +33,7 @@
     cgroups: '{{ podman_cgroups }}'
     network: '{{ podman_network }}'
     published_ports:
-      - '{{ vault_port }}:{{ vault_port }}'
+      - '{{ vault_listen_address }}:{{ vault_port }}:{{ vault_port }}'
     env:
       VAULT_DEV_ROOT_TOKEN_ID: xtesting
   when:
