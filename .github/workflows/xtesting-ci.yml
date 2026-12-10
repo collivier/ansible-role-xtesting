@@ -220,8 +220,18 @@ jobs:
                         ansible git curl-full sudo -y ;;
                   esac ;;
               esac
-              ansible-galaxy collection install -f \
-                -r /root/.ansible/roles/collivier.xtesting/requirements.yml
+              max_attempts=5
+              tries=0
+              until ansible-galaxy collection install -f \
+                -r /root/.ansible/roles/collivier.xtesting/requirements.yml; do
+                tries=$((tries + 1))
+                if [ "${tries}" -ge "${max_attempts}" ]; then
+                  echo "ansible-galaxy failed after ${max_attempts} attempts" >&2
+                  exit 1
+                fi
+                echo "ansible-galaxy failed (attempt ${tries}/${max_attempts}), retrying" >&2
+                sleep $((tries * 10))
+              done
               ansible-playbook -vvvv \
                 "/root/.ansible/roles/collivier.xtesting/tests/${PLAYBOOK}.yml"
             '
