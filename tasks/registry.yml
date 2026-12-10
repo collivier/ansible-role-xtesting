@@ -17,7 +17,7 @@
     recreate: '{{ docker_recreate }}'
     restart_policy: '{{ docker_restart_policy }}'
     published_ports:
-      - '{{ registry_port }}:5000'
+      - '{{ registry_listen_address }}:{{ registry_port }}:5000'
     volumes:
       - '{{ prefix }}/registry:/var/lib/registry'
     container_default_behavior: no_defaults
@@ -34,7 +34,7 @@
     cgroups: '{{ podman_cgroups }}'
     network: '{{ podman_network }}'
     published_ports:
-      - '{{ registry_port }}:5000'
+      - '{{ registry_listen_address }}:{{ registry_port }}:5000'
     volumes:
       - '{{ prefix }}/registry:/var/lib/registry'
   when:

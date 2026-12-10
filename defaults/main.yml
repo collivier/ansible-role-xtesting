@@ -69,6 +69,7 @@ docker_image_comparison: current-image  # or desired-image
 docker_pull: '{{ not offline }}'
 docker_recreate: false
 docker_restart_policy: always
+docker_listen_address: '{{ ipaddress }}'
 docker_image: library/docker:28-dind
 jenkins_docker_image: opnfv/xtesting-jenkins
 jenkins_docker_tag: lts-slim
@@ -153,6 +154,7 @@ influxdb_chart_version: 2.1.2
 jenkins_deploy: true
 jenkins_port: 8080
 jenkins_jnlp_port: 50000
+jenkins_listen_address: '{{ docker_listen_address }}'
 jenkins_prefix: /
 jenkins_url: "http://{{ ipaddress }}:{{ jenkins_port }}{{ jenkins_prefix }}"
 jenkins_user: admin
@@ -195,6 +197,7 @@ gitlab_deploy: false
 gitlab_port: 80
 gitlab_shell_port: 32022
 gitlab_registry_port: 5050
+gitlab_listen_address: '{{ docker_listen_address }}'
 gitlab_url: http://{{ ipaddress }}:{{ gitlab_port }}
 gitlab_registry_url: http://{{ ipaddress }}:{{ gitlab_registry_port }}
 gitlab_configure: "{{ gitlab_deploy }}"
@@ -228,9 +231,12 @@ publish_to_s3: true
 minio_deploy: true
 minio_port: 9000
 minio_console_port: 9001
+minio_listen_address: '{{ docker_listen_address }}'
 s3www_port: 8181
+s3www_listen_address: '{{ docker_listen_address }}'
 radosgw_deploy: false
 radosgw_port: 8081
+radosgw_listen_address: '{{ docker_listen_address }}'
 radosgw_wait: 120
 nano_port: 5001
 s3_dst_url: s3://xtesting
@@ -248,6 +254,7 @@ http_dst_url: http://{{ external_ipaddress }}:{{ s3www_port }}
 push_to_db: true
 mongo_deploy: true
 mongo_port: 27017
+mongo_listen_address: '{{ docker_listen_address }}'
 mongo_wait: 1
 mongo_root_username: xtesting
 mongo_root_password: xtesting
@@ -260,6 +267,7 @@ node_name: '{{ project }}'
 testapi_deploy: true
 testapi_configure: '{{ testapi_deploy }}'
 testapi_port: 8000
+testapi_listen_address: '{{ docker_listen_address }}'
 testapi_url: http://{{ ipaddress }}:{{ testapi_port }}/api/v1
 testapi_ext_url: http://{{ external_ipaddress }}:{{ testapi_port }}/api/v1
 testapi_base_url: http://{{ external_ipaddress }}:{{ testapi_port }}
@@ -268,6 +276,7 @@ testapi_wait: 300
 # postgres
 postgres_deploy: false
 postgres_port: 5432
+postgres_listen_address: '{{ docker_listen_address }}'
 postgres_host: '{{ ipaddress }}'
 postgres_username: postgres
 postgres_password: postgres
@@ -279,6 +288,7 @@ cachet_deploy: false
 cachet_configure: '{{ cachet_deploy }}'
 cachet_wait: 30
 cachet_port: 8001
+cachet_listen_address: '{{ docker_listen_address }}'
 cachet_url: 'http://{{ ipaddress }}:{{ cachet_port }}/api/v1'
 cachet_appkey: base64:q/6JoobF1ztJeNkrthsC2eln62j/M6RRE585qyDTZ7I=
 cachet_settings:
@@ -306,10 +316,12 @@ cachet_poll_extra_args:  # &installer={{ project }}
 # registry
 registry_deploy: false
 registry_port: 5000
+registry_listen_address: '{{ docker_listen_address }}'
 
 # influxdb
 influxdb_deploy: false
 influxdb_port: 8086
+influxdb_listen_address: '{{ docker_listen_address }}'
 influxdb_url: http://{{ ipaddress }}:{{ influxdb_port }}
 influxdb_wait: 30
 influxdb_username: admin
@@ -318,6 +330,7 @@ influxdb_password: admin123
 # grafana
 grafana_deploy: false
 grafana_port: 3000
+grafana_listen_address: '{{ docker_listen_address }}'
 grafana_wait: 30
 grafana_username: admin
 grafana_password: admin  # unused if deployed in Kubernetes
@@ -326,40 +339,47 @@ grafana_url: http://{{ ipaddress }}:{{ grafana_port }}
 # elasticsearch
 elasticsearch_deploy: false
 elasticsearch_port: 9200
+elasticsearch_listen_address: '{{ docker_listen_address }}'
 elasticsearch_url: http://{{ ipaddress }}:{{ elasticsearch_port }}
 elasticsearch_wait: 1
 
 # kibana
 kibana_deploy: false
 kibana_port: 5601
+kibana_listen_address: '{{ docker_listen_address }}'
 kibana_wait: 30
 
 # fluentd
 fluentd_deploy: false
 fluentd_port: 24224
+fluentd_listen_address: '{{ docker_listen_address }}'
 fluentd_wait: 30
 
 # gitea
 gitea_deploy: false
 gitea_port: 3001
 gitea_ssh_port: 222
+gitea_listen_address: '{{ docker_listen_address }}'
 gitea_url: http://{{ ipaddress }}:{{ gitea_port }}
 gitea_wait: 20
 
 # vault
 vault_deploy: false
 vault_port: 8200
+vault_listen_address: '{{ docker_listen_address }}'
 vault_wait: 1
 
 # nexus
 nexus_deploy: false
 nexus_port: 8082
+nexus_listen_address: '{{ docker_listen_address }}'
 nexus_url: http://{{ ipaddress }}:{{ nexus_port }}
 nexus_wait: 240
 
 # nginx
 nginx_deploy: false
 nginx_port: 443
+nginx_listen_address: '{{ docker_listen_address }}'
 nginx_url: https://{{ ipaddress }}
 nginx_wait: 60
 ssl_certificate: '{{ playbook_dir }}/xtesting.crt'

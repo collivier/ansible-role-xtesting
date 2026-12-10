@@ -17,7 +17,7 @@
     recreate: '{{ docker_recreate }}'
     restart_policy: '{{ docker_restart_policy }}'
     published_ports:
-      - '{{ influxdb_port }}:8086'
+      - '{{ influxdb_listen_address }}:{{ influxdb_port }}:8086'
     volumes:
       - '{{ prefix }}/influxdb:/var/lib/influxdb'
     env:
@@ -40,7 +40,7 @@
     cgroups: '{{ podman_cgroups }}'
     network: '{{ podman_network }}'
     published_ports:
-      - '{{ influxdb_port }}:8086'
+      - '{{ influxdb_listen_address }}:{{ influxdb_port }}:8086'
     volumes:
       - '{{ prefix }}/influxdb:/var/lib/influxdb'
     env:

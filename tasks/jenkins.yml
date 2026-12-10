@@ -28,8 +28,8 @@
     recreate: '{{ docker_recreate }}'
     restart_policy: '{{ docker_restart_policy }}'
     published_ports:
-      - '{{ jenkins_port }}:8080'
-      - '{{ jenkins_jnlp_port }}:50000'
+      - '{{ jenkins_listen_address }}:{{ jenkins_port }}:8080'
+      - '{{ jenkins_listen_address }}:{{ jenkins_jnlp_port }}:50000'
     volumes:
       - /run:/run
       - '{{ prefix }}/jenkins:/var/jenkins_home'
@@ -78,8 +78,8 @@
     network: '{{ podman_network }}'
     privileged: true
     published_ports:
-      - '{{ jenkins_port }}:8080'
-      - '{{ jenkins_jnlp_port }}:50000'
+      - '{{ jenkins_listen_address }}:{{ jenkins_port }}:8080'
+      - '{{ jenkins_listen_address }}:{{ jenkins_jnlp_port }}:50000'
     volumes:
       - /run:/run
       - '{{ prefix }}/jenkins:/var/jenkins_home'

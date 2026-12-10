@@ -22,8 +22,8 @@
       MINIO_ACCESS_KEY: '{{ aws_access_key_id }}'
       MINIO_SECRET_KEY: '{{ aws_secret_access_key }}'
     published_ports:
-      - '{{ minio_port }}:9000'
-      - '{{ minio_console_port }}:9001'
+      - '{{ minio_listen_address }}:{{ minio_port }}:9000'
+      - '{{ minio_listen_address }}:{{ minio_console_port }}:9001'
     volumes:
       - '{{ prefix }}/minio:/data'
     container_default_behavior: no_defaults
@@ -46,8 +46,8 @@
       MINIO_ACCESS_KEY: '{{ aws_access_key_id }}'
       MINIO_SECRET_KEY: '{{ aws_secret_access_key }}'
     published_ports:
-      - '{{ minio_port }}:9000'
-      - '{{ minio_console_port }}:9001'
+      - '{{ minio_listen_address }}:{{ minio_port }}:9000'
+      - '{{ minio_listen_address }}:{{ minio_console_port }}:9001'
     volumes:
       - '{{ prefix }}/minio:/data'
   when:
@@ -212,7 +212,7 @@
     recreate: '{{ docker_recreate }}'
     restart_policy: '{{ docker_restart_policy }}'
     published_ports:
-      - '{{ s3www_port }}:8080'
+      - '{{ s3www_listen_address }}:{{ s3www_port }}:8080'
     env:
       ENDPOINT: 'http://{{ ipaddress }}:{{ minio_port }}'
       ACCESSKEY: '{{ aws_access_key_id }}'
@@ -233,7 +233,7 @@
     cgroups: '{{ podman_cgroups }}'
     network: '{{ podman_network }}'
     published_ports:
-      - '{{ s3www_port }}:8080'
+      - '{{ s3www_listen_address }}:{{ s3www_port }}:8080'
     env:
       ENDPOINT: 'http://{{ ipaddress }}:{{ minio_port }}'
       ACCESSKEY: '{{ aws_access_key_id }}'

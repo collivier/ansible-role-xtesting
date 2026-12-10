@@ -9,10 +9,12 @@
       mongo_deploy: false
       testapi_deploy: false
 - hosts: 127.0.0.1
+  vars_files:
+    - ../defaults/main.yml
   tasks:
     - name: Create /tmp/kind.yaml
-      copy:
-        src: kind.yaml
+      template:
+        src: kind_kubernetes1.yaml.j2
         dest: /tmp/kind.yaml
         mode: '0644'
     - name: Create a cluster

@@ -22,7 +22,7 @@
     volumes:
       - '{{ prefix }}/elasticsearch:/usr/share/elasticsearch/data'
     published_ports:
-      - '{{ elasticsearch_port }}:9200'
+      - '{{ elasticsearch_listen_address }}:{{ elasticsearch_port }}:9200'
     container_default_behavior: no_defaults
   notify:
     - Wait Elasticsearch
@@ -44,7 +44,7 @@
     volumes:
       - '{{ prefix }}/elasticsearch:/usr/share/elasticsearch/data'
     published_ports:
-      - '{{ elasticsearch_port }}:9200'
+      - '{{ elasticsearch_listen_address }}:{{ elasticsearch_port }}:9200'
   notify:
     - Wait Elasticsearch
   when:

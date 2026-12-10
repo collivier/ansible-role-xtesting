@@ -18,7 +18,7 @@
     recreate: '{{ docker_recreate }}'
     restart_policy: '{{ docker_restart_policy }}'
     published_ports:
-      - '{{ grafana_port }}:3000'
+      - '{{ grafana_listen_address }}:{{ grafana_port }}:3000'
     volumes:
       - '{{ prefix }}/grafana:/var/lib/grafana'
     container_default_behavior: no_defaults
@@ -38,7 +38,7 @@
     cgroups: '{{ podman_cgroups }}'
     network: '{{ podman_network }}'
     published_ports:
-      - '{{ grafana_port }}:3000'
+      - '{{ grafana_listen_address }}:{{ grafana_port }}:3000'
     volumes:
       - '{{ prefix }}/grafana:/var/lib/grafana'
   notify:
