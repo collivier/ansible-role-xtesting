@@ -135,6 +135,17 @@ jobs:
           sudo mkdir -p /data
           docker info
 
+      - name: Reserve Xtesting ports
+        run: |
+          reserved="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          case ",${reserved}," in
+            *,50000,*) ;;
+            *)
+              sudo sysctl -w \
+                "net.ipv4.ip_local_reserved_ports=${reserved:+${reserved},}50000"
+              ;;
+          esac
+
       - name: Dump runner state
         run: |
           echo "::group::Root processes"
@@ -142,6 +153,13 @@ jobs:
           echo "::endgroup::"
           echo "::group::Listening ports and owners"
           sudo ss -tulpn || sudo netstat -tulpn || true
+          echo "::endgroup::"
+          echo "::group::All TCP sockets and owners"
+          sudo ss -tanp || sudo netstat -tanp || true
+          echo "::endgroup::"
+          echo "::group::Ephemeral port range"
+          sysctl net.ipv4.ip_local_port_range \
+            net.ipv4.ip_local_reserved_ports
           echo "::endgroup::"
           echo "::group::Docker containers"
           docker ps -a --no-trunc || true
