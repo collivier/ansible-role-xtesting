@@ -127,7 +127,7 @@
     release_namespace: default
     update_repo_cache: '{{ helm_update_repo_cache }}'
     wait: true
-    wait_timeout: 3600s
+    timeout: 3600s
     values:
       global:
         gitlabVersion: '{{ gitlab_version }}'

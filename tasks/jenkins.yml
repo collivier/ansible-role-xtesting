@@ -183,7 +183,7 @@
                 name: xtesting
       yamlMergeStrategy: "override"
     wait: true
-    wait_timeout: 600s
+    timeout: 600s
   when:
     - jenkins_deploy
     - use_kubernetes
