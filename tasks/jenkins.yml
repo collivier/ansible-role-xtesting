@@ -29,12 +29,13 @@
     restart_policy: '{{ docker_restart_policy }}'
     published_ports:
       - '{{ jenkins_listen_address }}:{{ jenkins_port }}:8080'
-      - '{{ jenkins_listen_address }}:{{ jenkins_jnlp_port }}:50000'
+      - '{{ jenkins_listen_address }}:{{ jenkins_jnlp_port }}:{{ jenkins_jnlp_port }}'
     volumes:
       - /run:/run
       - '{{ prefix }}/jenkins:/var/jenkins_home'
     env:
       JENKINS_OPTS: '--prefix={{ jenkins_prefix }}'
+      JENKINS_SLAVE_AGENT_PORT: '{{ jenkins_jnlp_port }}'
     network_mode: '{{ jenkins_network_mode }}'
     container_default_behavior: no_defaults
   notify:
@@ -58,6 +59,7 @@
       - '{{ prefix }}/jenkins:/var/jenkins_home'
     env:
       JENKINS_OPTS: '--prefix={{ jenkins_prefix }}'
+      JENKINS_SLAVE_AGENT_PORT: '{{ jenkins_jnlp_port }}'
     network_mode: '{{ jenkins_network_mode }}'
     container_default_behavior: no_defaults
   notify:
@@ -79,10 +81,12 @@
     privileged: true
     published_ports:
       - '{{ jenkins_listen_address }}:{{ jenkins_port }}:8080'
-      - '{{ jenkins_listen_address }}:{{ jenkins_jnlp_port }}:50000'
+      - '{{ jenkins_listen_address }}:{{ jenkins_jnlp_port }}:{{ jenkins_jnlp_port }}'
     volumes:
       - /run:/run
       - '{{ prefix }}/jenkins:/var/jenkins_home'
+    env:
+      JENKINS_SLAVE_AGENT_PORT: '{{ jenkins_jnlp_port }}'
   notify:
     - Wait Jenkins
   when:
@@ -141,6 +145,7 @@
           - build-timeout
         serviceType: NodePort
         nodePort: '{{ jenkins_port }}'
+        agentListenerPort: '{{ jenkins_jnlp_port }}'
         agentListenerServiceType: NodePort
         agentListenerNodePort: '{{ jenkins_jnlp_port }}'
       agent:

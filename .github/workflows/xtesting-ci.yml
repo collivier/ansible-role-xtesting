@@ -139,10 +139,10 @@ jobs:
         run: |
           reserved="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
           case ",${reserved}," in
-            *,50000,*) ;;
+            *,30001,*) ;;
             *)
               sudo sysctl -w \
-                "net.ipv4.ip_local_reserved_ports=${reserved:+${reserved},}50000"
+                "net.ipv4.ip_local_reserved_ports=${reserved:+${reserved},}30001"
               ;;
           esac
 

@@ -153,7 +153,7 @@ influxdb_chart_version: 2.1.2
 # jenkins
 jenkins_deploy: true
 jenkins_port: 8080
-jenkins_jnlp_port: 50000
+jenkins_jnlp_port: 30001
 jenkins_listen_address: '{{ docker_listen_address }}'
 jenkins_prefix: /
 jenkins_url: "http://{{ ipaddress }}:{{ jenkins_port }}{{ jenkins_prefix }}"
