@@ -35,7 +35,7 @@
       - '{{ prefix }}/jenkins:/var/jenkins_home'
     env:
       JENKINS_OPTS: '--prefix={{ jenkins_prefix }}'
-      JENKINS_SLAVE_AGENT_PORT: '{{ jenkins_jnlp_port }}'
+      JENKINS_SLAVE_AGENT_PORT: '{{ jenkins_jnlp_port | string }}'
     network_mode: '{{ jenkins_network_mode }}'
     container_default_behavior: no_defaults
   notify:
@@ -59,7 +59,7 @@
       - '{{ prefix }}/jenkins:/var/jenkins_home'
     env:
       JENKINS_OPTS: '--prefix={{ jenkins_prefix }}'
-      JENKINS_SLAVE_AGENT_PORT: '{{ jenkins_jnlp_port }}'
+      JENKINS_SLAVE_AGENT_PORT: '{{ jenkins_jnlp_port | string }}'
     network_mode: '{{ jenkins_network_mode }}'
     container_default_behavior: no_defaults
   notify:
@@ -86,7 +86,7 @@
       - /run:/run
       - '{{ prefix }}/jenkins:/var/jenkins_home'
     env:
-      JENKINS_SLAVE_AGENT_PORT: '{{ jenkins_jnlp_port }}'
+      JENKINS_SLAVE_AGENT_PORT: '{{ jenkins_jnlp_port | string }}'
   notify:
     - Wait Jenkins
   when:
