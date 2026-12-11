@@ -2,6 +2,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       deps_only: true
       kubernetes_deploy: true
       jenkins_deploy: false
@@ -9,6 +10,8 @@
       mongo_deploy: false
       testapi_deploy: false
 - hosts: 127.0.0.1
+  vars:
+    jenkins_jnlp_port: 30001
   tasks:
     - name: Create /home/opnfv/functest-kubernetes
       become: true
@@ -30,6 +33,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       kubernetes_deploy: true
       jenkins_deploy: false
       minio_deploy: false
@@ -47,6 +51,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       use_kubernetes: true
       jenkins_deploy: false
       gitlab_privaterunner_deploy: true
@@ -78,6 +83,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       use_kubernetes: true
       jenkins_deploy: false
       registry_deploy: true

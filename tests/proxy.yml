@@ -2,6 +2,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       deps_only: true
       jenkins_deploy: false
       minio_deploy: false
@@ -25,6 +26,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       cachet_deploy: true
       postgres_deploy: true
       gitlab_deploy: true

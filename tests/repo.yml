@@ -2,6 +2,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       jenkins_deploy: true
       minio_deploy: true
       mongo_deploy: true
@@ -54,6 +55,7 @@
             - sixth
             - eighth
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       minio_deploy: false
       mongo_deploy: false
       testapi_deploy: false
@@ -84,6 +86,7 @@
           - sixth
           - eighth
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       minio_deploy: false
       mongo_deploy: false
       testapi_deploy: false
@@ -127,6 +130,7 @@
           - sixth
           - eighth
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       minio_deploy: false
       mongo_deploy: false
       testapi_deploy: false
@@ -157,6 +161,7 @@
           - sixth
           - eighth
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       minio_deploy: false
       mongo_deploy: false
       testapi_deploy: false
@@ -221,6 +226,7 @@
           - sixth
           - eighth
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       minio_deploy: false
       mongo_deploy: false
       testapi_deploy: false
@@ -251,6 +257,7 @@
           - sixth
           - eighth
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       minio_deploy: false
       mongo_deploy: false
       testapi_deploy: false

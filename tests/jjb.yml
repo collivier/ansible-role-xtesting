@@ -4,6 +4,7 @@
     - vars/opnfv.yml
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       use_gerrit: true
       git_url: https://gerrit.opnfv.org/gerrit/functest-xtesting
       gerrit_project: functest-xtesting
@@ -70,6 +71,7 @@
             node: opnfv-build
             dependency: '3.16'
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       sudo1: 'sudo '
       project: functest-kubernetes
       use_gerrit: true
@@ -191,6 +193,7 @@
               - name: functest-kubernetes-benchmarking
                 path: docker/benchmarking
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       project: functest
       use_gerrit: true
       gerrit_project: functest
@@ -321,6 +324,7 @@
               - name: functest-benchmarking-cntt
                 path: docker/benchmarking-cntt
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       repo: ollivier
       project: xtesting-pi
       s3_dst_url: s3://artifacts.opnfv.org/xtesting
@@ -384,6 +388,7 @@
         - arm64-yoga:
             node: opnfv-build
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       sudo1: 'sudo '
       repo: ollivier
       project: functest-kubernetes-pi
@@ -497,6 +502,7 @@
         - arm64-v1.35:
             node: v1.35
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       repo: ollivier
       project: functest-pi
       s3_dst_url: s3://artifacts.opnfv.org/functest

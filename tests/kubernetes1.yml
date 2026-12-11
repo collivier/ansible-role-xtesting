@@ -2,6 +2,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       deps_only: true
       kubernetes_deploy: true
       jenkins_deploy: false
@@ -11,6 +12,8 @@
 - hosts: 127.0.0.1
   vars_files:
     - ../defaults/main.yml
+  vars:
+    jenkins_jnlp_port: 30001
   tasks:
     - name: Create /tmp/kind.yaml
       template:
@@ -24,6 +27,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       use_kubernetes: true
       use_node: true
       postgres_deploy: true

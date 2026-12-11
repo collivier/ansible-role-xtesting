@@ -2,6 +2,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       nginx_deploy: true
       http_dst_url: https://{{ external_ipaddress }}{{ nginx_s3_location }}
       testapi_ext_url: https://{{ external_ipaddress }}{{ nginx_testapi_location}}/api/v1

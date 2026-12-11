@@ -16,6 +16,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       project: functest-kubernetes
       db_project: functest
       docker_tags:

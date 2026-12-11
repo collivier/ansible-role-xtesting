@@ -9,7 +9,7 @@ nodes:
         kind: ClusterConfiguration
         apiServer:
           extraArgs:
-            service-node-port-range: "{{ gitlab_port }}-{{ jenkins_jnlp_port }}"
+            service-node-port-range: "{{ gitlab_port }}-32767"
       - |
         kind: InitConfiguration
         nodeRegistration:

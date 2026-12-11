@@ -2,6 +2,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       kubernetes_deploy: true
       jenkins_agent_deploy: true
       jenkins_agent_network_mode: host
@@ -60,6 +61,8 @@
             - cnf_testsuite
             - cnf_testsuite_workload
 - hosts: 127.0.0.1
+  vars:
+    jenkins_jnlp_port: 30001
   tasks:
     - name: Create /tmp/jenkins_kind.yaml
       template:

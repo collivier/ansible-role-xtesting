@@ -2,6 +2,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       kubernetes_deploy: true
       jenkins_deploy: false
       gitlab_deploy: true
@@ -12,6 +13,8 @@
       testapi_deploy: false
       project: functest-kubernetes
 - hosts: 127.0.0.1
+  vars:
+    jenkins_jnlp_port: 30001
   tasks:
     - name: Create /tmp/functest-kubernetes/kind.yaml
       template:
@@ -32,6 +35,7 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       kubernetes_deploy: false
       use_kubernetes: true
       jenkins_deploy: false

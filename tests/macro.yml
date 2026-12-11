@@ -2,24 +2,28 @@
 - hosts: 127.0.0.1
   roles:
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       use_gerrit: true
       git_url: https://gerrit.opnfv.org/gerrit/functest-xtesting
       jenkins_multi_projects: false
       jenkins_multi_repos: false
       jenkins_extra_prefix: 1-
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       use_gerrit: true
       git_url: https://gerrit.opnfv.org/gerrit/functest-xtesting
       jenkins_multi_projects: true
       jenkins_multi_repos: false
       jenkins_extra_prefix: 2-
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       use_gerrit: true
       git_url: https://gerrit.opnfv.org/gerrit/functest-xtesting
       jenkins_multi_projects: true
       jenkins_multi_repos: true
       jenkins_extra_prefix: 3-
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       use_gerrit: true
       git_url: https://gerrit.opnfv.org/gerrit/functest-xtesting
       jenkins_multi_projects: true
@@ -28,6 +32,7 @@
       jenkins_extra_suffix: -foo
       jenkins_campaign_suffix: -bar
     - role: collivier.xtesting
+      jenkins_jnlp_port: 30001
       use_gerrit: true
       git_url: https://gerrit.opnfv.org/gerrit/functest-xtesting
       jenkins_multi_projects: true
