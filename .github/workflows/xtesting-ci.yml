@@ -12,8 +12,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+  DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
 
 jobs:
   prepare-matrix:
@@ -133,7 +137,15 @@ jobs:
       - name: Prepare host
         run: |
           sudo mkdir -p /data
+          mkdir -p "${HOME}/.docker"
           docker info
+
+      - name: Log in to Docker Hub
+        if: env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != ''
+        uses: docker/login-action@v4
+        with:
+          username: ${{ env.DOCKERHUB_USERNAME }}
+          password: ${{ env.DOCKERHUB_TOKEN }}
 
       - name: Dump runner state
         run: |
@@ -161,6 +173,7 @@ jobs:
           docker run --rm --privileged --network host \
             -e PLAYBOOK -e DISTRO -e VERSION \
             -v "${GITHUB_WORKSPACE}:/root/.ansible/roles/collivier.xtesting" \
+            -v "${HOME}/.docker:/root/.docker" \
             -v /data:/data \
             -v /run:/run \
             "${IMAGE}" "${SHELL}" -c '
